@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/handler?route=/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/handler?route=/:path*"
+    }
+  ]
+}
