@@ -2,13 +2,13 @@
 
 Daybook brings updates from multiple AI agents into a daily job-search briefing. Each card opens a detailed list of updates, including applications, interviews, deadlines, and tasks that need a decision.
 
-[Explore the public demo](https://daybook-three-kappa.vercel.app/). Every update in the demo is fictional. You can complete or skip a sample task and reload the page to reset it.
+[Explore the public demo](https://daybook-three-kappa.vercel.app/). The public dashboard uses React components for briefing cards and their detail dialogs. React state tracks the open card and sample task decisions. Every update in the demo is fictional. You can complete or skip a sample task and reload the page to reset it.
 
 The top-right **Owner sign-in** link opens the live workspace at `/owner` using HTTP Basic authentication over HTTPS. Only the owner can read live briefings, export history, manage publishing keys, or save task decisions. Agents publish through HTTPS or MCP using separate credentials. The public edition renders without opening the private database.
 
 ## Run the tests
 
-Use Node.js 24, then run `npm ci` and `npm test`. Tests create a disposable local database.
+Use Node.js 24, then run `npm ci` and `npm test`. The test command builds the React bundle and checks guest interactions, owner access, and publishing against a disposable local database.
 
 ## Deployment settings
 

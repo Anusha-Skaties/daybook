@@ -16,7 +16,8 @@ test('guest reads only the sample edition and never opens the database',async()=
   const html=await response.text();
   assert.match(html,/Public demo/);
   assert.match(html,/href="\/owner">Owner sign-in/);
-  assert.match(html,/const live=false/);
+  assert.ok(html.includes('src="/assets/daybook-demo.js"'));
+  assert.doesNotMatch(html,/const live=true/);
   assert.doesNotMatch(html,/href="\/api\/export"/);
  }
  for(const [path,method] of [['/owner','GET'],['/api/brief?day=2000-01-02','GET'],['/api/export','GET'],['/api/task','POST'],['/api/connection','POST']]){
@@ -33,7 +34,7 @@ test('owner access, isolated publishers, rotation, task persistence and idempote
  const env={DB:db,OWNER_PASSWORD_SHA256:createHash('sha256').update(pass).digest('hex'),MUSE_SIGNING:'test-only-1',MUSE2_SIGNING:'test-only-2'};
  const owner={authorization:'Basic '+Buffer.from('owner:'+pass).toString('base64')};
  const call=(path,body,headers={})=>serve(new Request('https://daybook.example'+path,{method:body?'POST':'GET',headers:{...headers,'content-type':'application/json'},body:body&&JSON.stringify(body)}),env);
- assert.match(await (await call('/',null,owner)).text(),/const live=false/);
+ assert.ok((await (await call('/',null,owner)).text()).includes('id="guest-dashboard"'));
  assert.match(await (await call('/owner',null,owner)).text(),/const live=true/);
  assert.equal((await call('/owner',null,{authorization:'Basic '+Buffer.from('owner:incorrect').toString('base64')})).status,401);
  const keys=[];

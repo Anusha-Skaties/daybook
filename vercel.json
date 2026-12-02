@@ -3,6 +3,10 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/assets/daybook-demo.js",
+      "destination": "/assets/daybook-demo.js"
+    },
+    {
       "source": "/",
       "destination": "/api/handler?route=/"
     },
@@ -10,5 +14,6 @@
       "source": "/:path*",
       "destination": "/api/handler?route=/:path*"
     }
-  ]
+  ],
+  "buildCommand": "npm run build"
 }

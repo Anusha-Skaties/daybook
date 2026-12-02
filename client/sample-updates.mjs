@@ -1,0 +1,23 @@
+export const sampleUpdates = [
+ ['jobs','Muse 1','Three applications submitted','Two applied AI roles and one developer tools role were added to the sample tracker.'],
+ ['tasks','Muse 1','Choose a portfolio project for the interview','The fictional hiring team asked for a project you can explain in five minutes. Choose one and mark this task complete to try the workflow.'],
+ ['tasks','Muse 1','Review the draft follow-up','The draft thanks the interviewer and includes a short project recap. Check the wording before the next briefing.'],
+ ['muse2','Muse 2','Two engineering teams are hiring','The sample research brief highlights a developer tools team and a logistics startup opening their first applied AI roles.'],
+ ['muse2','Muse 2','An interview guide is ready','The sample guide covers retrieval evaluation, rollout decisions, and what to monitor after launch.'],
+ ['interviews','Muse 1','Technical screen confirmed for Thursday','The fictional recruiter reserved 45 minutes for a system design discussion. Prepare a short introduction and one example deployment.'],
+ ['deadlines','Muse 1','Friday · Send the project walkthrough','The fictional team requested a short recording and a written explanation of one engineering trade-off.'],
+ ['gmail','Muse 1','Recruiter requested interview availability','Reply with two time windows for the engineering screen.'],
+ ['gmail','Muse 1','Take-home instructions arrived','The hiring team shared the assignment and asked for an estimated submission date.'],
+ ['gmail','Muse 1','A referral introduction is ready','Review the introduction and send a short note about the deployment work you want to do.'],
+ ['meetings','Muse 1','10:30 AM · Recruiter screen','Bring your role criteria and two questions about the team.'],
+ ['meetings','Muse 1','2:00 PM · Founder introduction','Prepare a short walkthrough of a customer deployment.'],
+ ['outreach','Muse 2','Two connections replied','One asked for a portfolio link. The other offered a short call.'],
+ ['outreach','Muse 2','A referral follow-up is due','Send a note to the engineer who offered to share your profile.'],
+ ['linkedin','Muse 2','A hiring manager shared an opening','The team is looking for someone who has shipped AI features with customers.'],
+ ['linkedin','Muse 2','An engineer described a deployment interview','Save the technical questions for your next preparation session.'],
+ ['threads','Grok Bot','A founder posted a hiring thread','The conversation covers what an early AI hire owns in the first month.'],
+ ['funding','Codex','Seed round at an applied AI startup','Check the team’s careers page for customer-facing engineering roles.'],
+ ['funding','Codex','A developer tooling startup announced a Series A','Look for the founder’s note about how the engineering team will grow.'],
+ ['news','Claude','A new model evaluation guide','A concrete example to reference when discussing production reliability.'],
+ ['news','Grok Bot','A local AI meetup opened registration','The agenda includes a session on deploying agents for customers.']
+];

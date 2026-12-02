@@ -13,3 +13,4 @@ exports/
 backups/
 auth.json
 .envrc
+public/assets/

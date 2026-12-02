@@ -1,5 +1,7 @@
+import { channels, publishingGuide } from '../shared/briefing.mjs';
+
 export default function dashboard(live = false) {
-return `<!doctype html>
+const pageHeader = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,42 +27,22 @@ h1{font:normal clamp(48px,5.2vw,80px)/.99 var(--serif);letter-spacing:-.065em;ma
 .card[data-channel="interviews"]{--tint:#f6e2e7;--mt:#884459}
 .owner-link{color:var(--accent);font-weight:650;text-underline-offset:3px;white-space:nowrap}
 </style></head><body>
-<header class="bar"><div class="bar-inner"><div class="identity"><span class="logo" aria-hidden="true"><span class="book"></span></span><span class="brand">Daybook</span><span class="section-name">Job search workspace</span></div><div class="bar-right"><span class="badge" id="mode"><span class="dot"></span><span id="modeText">${live ? 'Private workspace' : 'Public demo'}</span></span>${live ? '' : '<a class="owner-link" href="/owner">Owner sign-in</a>'}</div></div></header>
+<header class="bar"><div class="bar-inner"><div class="identity"><span class="logo" aria-hidden="true"><span class="book"></span></span><span class="brand">Daybook</span><span class="section-name">Job search workspace</span></div><div class="bar-right"><span class="badge" id="mode"><span class="dot"></span><span id="modeText">${live ? 'Private workspace' : 'Public demo'}</span></span>${live ? '' : '<a class="owner-link" href="/owner">Owner sign-in</a>'}</div></div></header>`;
+if (!live) {
+  return pageHeader + `
+    <div id="guest-dashboard"></div>
+    <noscript><main>Enable JavaScript to explore the sample briefing.</main></noscript>
+    <script defer src="/assets/daybook-demo.js"></script>
+    </body></html>`;
+}
+return pageHeader + `
 <main><div class="hero"><div><div class="eyebrow" id="dateline"></div><h1>Your daily <em>brief.</em></h1></div><div class="stats"><div class="stat"><b id="total">0</b><span class="num-label">Updates</span></div><div class="stat"><b id="agentCount">0</b><span class="num-label">Agents</span></div></div></div>
 <section aria-label="Briefing channels"><div class="section-head"><h2>Briefing channels</h2><div class="serving"><span class="sync-note" id="sync" aria-live="polite"></span><input type="date" aria-label="Briefing date" id="date" hidden><select aria-label="Refresh frequency" id="cadence" hidden><option value="30">Every 30 seconds</option><option value="300">Every 5 minutes</option><option value="0">Manual refresh</option></select><button class="plain" id="refresh" hidden>Refresh</button></div></div><div class="grid" id="grid"></div></section>
 <div class="bottom"><span id="editionNote"></span><span class="extra-links">${live ? '<a href="/">Public demo</a><a id="export" href="/api/export" hidden>Export history</a>' : ''}<button class="plain" id="help">${live ? 'Connect agents ↗' : 'How agents publish ↗'}</button></span></div></main>
 <dialog class="dialog" id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><div><div class="kicker" id="detailMeta"></div><h2 id="dialogTitle"></h2></div><button class="close" id="close" aria-label="Close details">×</button></div><div id="detailBody"></div></dialog>
 <script>
 'use strict';
-const channels=[
- ['gmail','Gmail digest','✉','mail','feature'],['jobs','Applications','↗','funding',''],['tasks','Needs your help','✓','tasks','calendar'],
- ['muse2','Muse 2 updates','M₂','muse','long'],['interviews','Interviews and replies','↩','calendar',''],['deadlines','Deadlines','◷','calendar',''],
- ['linkedin','LinkedIn','in','linkedin',''],['news','News watch','≡','news',''],
- ['meetings','Meetings','▦','calendar',''],['threads','Threads','@','threads',''],['funding','Startup funding','↗','funding','funding']
-];
-const samples=[
- ['jobs','Muse 1','Three applications submitted','Two applied AI roles and one developer tools role were added to the sample tracker.'],
- ['tasks','Muse 1','Choose a portfolio project for the interview','The fictional hiring team asked for a project you can explain in five minutes. Choose one and mark this task complete to try the workflow.'],
- ['tasks','Muse 1','Review the draft follow-up','The draft thanks the interviewer and includes a short project recap. Check the wording before the next briefing.'],
- ['muse2','Muse 2','Two engineering teams are hiring','The sample research brief highlights a developer tools team and a logistics startup opening their first applied AI roles.'],
- ['muse2','Muse 2','An interview guide is ready','The sample guide covers retrieval evaluation, rollout decisions, and what to monitor after launch.'],
- ['interviews','Muse 1','Technical screen confirmed for Thursday','The fictional recruiter reserved 45 minutes for a system design discussion. Prepare a short introduction and one example deployment.'],
- ['deadlines','Muse 1','Friday · Send the project walkthrough','The fictional team requested a short recording and a written explanation of one engineering trade-off.'],
- ['gmail','Muse 1','Recruiter requested interview availability','Reply with two time windows for the engineering screen.'],
- ['gmail','Muse 1','Take-home instructions arrived','The hiring team shared the assignment and asked for an estimated submission date.'],
- ['gmail','Muse 1','A referral introduction is ready','Review the introduction and send a short note about the deployment work you want to do.'],
- ['meetings','Muse 1','10:30 AM · Recruiter screen','Bring your role criteria and two questions about the team.'],
- ['meetings','Muse 1','2:00 PM · Founder introduction','Prepare a short walkthrough of a customer deployment.'],
- ['outreach','Muse 2','Two connections replied','One asked for a portfolio link. The other offered a short call.'],
- ['outreach','Muse 2','A referral follow-up is due','Send a note to the engineer who offered to share your profile.'],
- ['linkedin','Muse 2','A hiring manager shared an opening','The team is looking for someone who has shipped AI features with customers.'],
- ['linkedin','Muse 2','An engineer described a deployment interview','Save the technical questions for your next preparation session.'],
- ['threads','Grok Bot','A founder posted a hiring thread','The conversation covers what an early AI hire owns in the first month.'],
- ['funding','Codex','Seed round at an applied AI startup','Check the team’s careers page for customer-facing engineering roles.'],
- ['funding','Codex','A developer tooling startup announced a Series A','Look for the founder’s note about how the engineering team will grow.'],
- ['news','Claude','A new model evaluation guide','A concrete example to reference when discussing production reliability.'],
- ['news','Grok Bot','A local AI meetup opened registration','The agenda includes a session on deploying agents for customers.']
-];
+const channels=${JSON.stringify(channels)};
 const $=id=>document.getElementById(id);
 function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 const zone='America/Chicago';
@@ -68,10 +50,9 @@ const dayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',m
 function today(){const p=dayKey();return [p.year,p.month,p.day].join('-');}
 const time=stamp=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}).format(new Date(stamp));
 const fmtDay=d=>new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
-const live=${live ? 'true' : 'false'};
+const live=true;
 const requestedDay=new URLSearchParams(location.search).get('day');
 let date=requestedDay && /^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDay) && !Number.isNaN(Date.parse(requestedDay))?requestedDay:today(),followToday=date===today(),items=[],active='',timer,serial=0,lastCheck='',loadState=live?'loading':'example',cardNodes=new Map();
-if(!live){items=samples.map(([channel,agent,title,summary],i)=>({channel,agent,title,summary,updatedAt:new Date(date+'T13:'+String(40-i).padStart(2,'0')+':00Z').toISOString()}));}
 const legacyIds=['meetings','threads','funding'];
 const onCard=(item,id)=>item.channel===id || (id==='linkedin' && item.channel==='outreach');
 function render(){
@@ -153,11 +134,7 @@ function guide(){
  const previous=selection.onchange;selection.onchange=()=>{previous();const muse=selection.value.startsWith('Muse ');if(muse)setupMuse();for(const el of legacy)el.hidden=muse||el===result;musePanel.hidden=!muse;};selection.onchange();
 }
 
-function show(id){active=id;if(id==='help'){$('detailMeta').textContent='Agent connections';$('dialogTitle').textContent='Publish to Daybook';const help=node('div','help');for(const [h,p] of [
- ['Muse and API-capable agents','Send a dated batch to POST /api/updates using the agent’s own bearer key. Each item includes a channel, a stable ID, a headline and a summary.'],
- ['MCP-capable agents','Connect to /mcp and call publish_updates with the same batch. Each credential identifies its publisher. Cloud agents need a hosted HTTPS endpoint.'],
- ['Daily delivery','Add publishing to the end of each agent’s existing briefing task. Daybook stores reports even when the page is closed. The open live view checks for updates at the selected interval.']
- ])help.append(node('h3','',h),node('p','',p));$('detailBody').replaceChildren(help);guide();}else fillDetail(id);
+function show(id){active=id;if(id==='help'){$('detailMeta').textContent='Agent connections';$('dialogTitle').textContent='Publish to Daybook';const help=node('div','help');for(const [h,p] of ${JSON.stringify(publishingGuide)})help.append(node('h3','',h),node('p','',p));$('detailBody').replaceChildren(help);guide();}else fillDetail(id);
  $('modal').showModal();$('modal').scrollTop=0;$('close').focus();}
 $('close').onclick=()=>$('modal').close();$('modal').onclose=()=>{active='';$('detailBody').replaceChildren();};$('modal').addEventListener('click',e=>{if(e.target!==$('modal'))return;const b=$('modal').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close();});$('help').onclick=()=>show('help');
 async function refresh(){
